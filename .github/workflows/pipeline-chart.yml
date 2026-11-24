@@ -77,7 +77,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Chart version: $VERSION"
       - name: Setup OCM CLI
-        uses: platform-mesh/.github/.github/actions/setup-ocm@6871bb3d16678f962b1cd9d9e2e473c38543640d # main
+        uses: platform-mesh/.github/.github/actions/setup-ocm@6871bb3d16678f962b1cd9d9e2e473c38543640d # main # zizmor: ignore[stale-action-refs]
       - name: Write OCM credentials
         # Authenticate the lookup so ghcr.io returns a clean "not found" for a
         # component that has never been published. Anonymously, ghcr.io answers
@@ -154,7 +154,7 @@ jobs:
   release:
     if: ${{ always() && github.ref == format('refs/heads/{0}', inputs.release_branch) && (needs.verify-version.result == 'success' || needs.verify-version.result == 'skipped') }}
     needs: [verify-version]
-    uses: platform-mesh/.github/.github/workflows/job-release-chart.yml@068efd5c6c7a6d0c4b28f5887de7ca156cb5f7b8
+    uses: platform-mesh/.github/.github/workflows/job-release-chart.yml@068efd5c6c7a6d0c4b28f5887de7ca156cb5f7b8 # zizmor: ignore[stale-action-refs]
     secrets: inherit
     permissions:
       contents: write
